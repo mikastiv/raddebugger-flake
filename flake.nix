@@ -54,6 +54,7 @@
           installPhase = ''
             runHook preInstall
             install -Dm755 build/raddbg $out/bin/raddbg
+            install -Dm755 data/logo.png $out/share/icons/hicolor/256x256/apps/raddbg.png
             runHook postInstall
           '';
 
