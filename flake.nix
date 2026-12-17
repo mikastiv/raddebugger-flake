@@ -37,6 +37,8 @@
             llvm
           ];
 
+          nativeBuildInputs = [ pkgs.copyDesktopItems ];
+
           postPatch = ''
             substituteInPlace build.sh \
               --replace-fail 'git describe --always --dirty' 'echo ${finalAttrs.version}' \
@@ -62,6 +64,33 @@
             mainProgram = "raddbg";
             platforms = [ "x86_64-linux" ];
           };
+
+          desktopItems = [
+            (pkgs.makeDesktopItem {
+              name = "raddbg";
+              desktopName = "The RAD Debugger";
+              exec = "raddbg %f";
+              icon = "raddbg";
+              startupWMClass = "RADDBG";
+              genericName = "Debugger";
+
+              keywords = [
+                "debugger"
+                "debug"
+                "development"
+              ];
+
+              categories = [
+                "Development"
+                "Debugger"
+              ];
+
+              mimeTypes = [
+                "application/x-executable"
+                "application/x-pie-executable"
+              ];
+            })
+          ];
         });
       };
     };
